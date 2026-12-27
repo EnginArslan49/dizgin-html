@@ -1,0 +1,87 @@
+/* Renkler aydınlık ve koyu tema için tanımlandı. */
+:root{--brand:#0b6e69;--card:#fff;--bs-body-bg:#eef2f3;--line:#d7e0e2;--dot:%230b6e69}
+[data-bs-theme=dark]{--brand:#48bfb4;--card:#172427;--bs-body-bg:#0e1719;--line:#2b3d41}
+/* Arka plana ince dosya deseni eklendi. */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%230b6e69' stroke-opacity='.11'%3E%3Cpath d='M12 10h12l6 6v18H12zM48 46h12l6 6v14H48z'/%3E%3C/svg%3E");overflow-x:hidden}
+/* Menü ve tanıtım alanı düzenlendi. */
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:3px solid var(--brand)}
+.wrap,main{max-width:1200px;margin:auto}.wrap{display:flex;flex-wrap:wrap;align-items:center;padding:.5rem 1rem}
+.brand{display:flex;gap:.5rem;align-items:center;font-weight:800;font-size:1.3rem;text-decoration:none;color:inherit}
+#menu{display:none;width:100%;flex-direction:column;gap:.25rem}#menu.open{display:flex}
+@media(min-width:992px){#menu{display:flex;width:auto;flex-direction:row;margin-left:auto}}
+.hero{display:grid;gap:1.5rem;align-items:center;margin:1rem 0 2rem}h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.03em}
+.demo{width:100%;max-width:380px;justify-self:center}.working .demo{display:none}
+.demo .f{fill:var(--card);stroke:var(--line)}.demo .ic{fill:var(--brand)}.demo text{font:600 15px system-ui;fill:currentColor}
+/* Eski adın yeni ada dönüşmesi canlandırıldı. */
+.demo .o{animation:old 6s infinite}.demo .n{opacity:0;fill:var(--brand);animation:new 6s infinite}.demo .o1,.demo .n1{animation-delay:.35s}.demo .o2,.demo .n2{animation-delay:.7s}
+@keyframes old{0%,30%{opacity:1;transform:none}40%,90%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}
+@keyframes new{0%,32%{opacity:0;transform:translateY(10px)}44%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+@media(min-width:768px){.hero{grid-template-columns:1.2fr 1fr}}
+/* Adım kartları ve iki sütunlu çalışma alanı kuruldu. */
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(1rem,2.5vw,1.6rem);margin-bottom:1rem;min-width:0}
+h2{font-size:1.15rem;font-weight:700;display:flex;gap:.6rem;align-items:center;margin-bottom:1rem}h2 span{background:var(--brand);color:var(--card);width:2rem;height:2rem;border-radius:6px;display:grid;place-items:center}
+@media(min-width:992px){.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem;align-items:start}}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+.pick{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem;padding:1.6rem .8rem;border:2px dashed var(--brand);border-radius:8px;background:none;color:inherit;cursor:pointer;transition:transform .2s,background .2s}
+.pick[hidden]{display:none}.pick i{font-size:2.4rem;color:var(--brand);transition:transform .2s}.pick:hover,.pick:focus-visible{background:color-mix(in srgb,var(--brand) 9%,transparent);transform:translateY(-3px)}.pick:hover i{transform:rotate(-8deg) scale(1.12)}
+.btn{min-height:44px}.btn-primary{--bs-btn-bg:#0b6e69;--bs-btn-border-color:#0b6e69;--bs-btn-hover-bg:#095a56;--bs-btn-hover-border-color:#095a56;--bs-btn-disabled-bg:#0b6e69;--bs-btn-disabled-border-color:#0b6e69}
+#tabs .btn{border-color:var(--line)}#tabs .btn.on{background:var(--brand);color:var(--card)}#tabs .used::after{content:" ●";color:#d98a00}
+.strip{margin-top:1rem;padding:.9rem;border-left:5px solid var(--brand);background:var(--bs-body-bg);overflow-wrap:anywhere}
+/* Liste ve hatalı satırlar belirginleştirildi. */
+.list{max-height:30rem;overflow:auto}.list .table{--bs-table-bg:transparent}td{overflow-wrap:anywhere}
+.table tr.bad td{background:#fde2e1;color:#8a1210}.table tr.bad td:first-child{box-shadow:inset 5px 0 #c62828}.table tr.bad small{color:#8a1210!important}
+.has-error{border:2px solid #c62828;animation:shake .35s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* Dar ekranlarda tablo kart görünümüne dönüştürüldü. */
+@media(max-width:600px){.list thead th:not(:first-child){display:none}.list tr{display:block;border:1px solid var(--line);border-radius:8px;margin-bottom:.6rem;overflow:hidden}.list td{display:block;border:0}.list td[data-label]::before{content:attr(data-label);display:block;font-size:.75rem;opacity:.65}#apply,#zip,#undo{width:100%}}
+/* Alt bilgi, sosyal ikonlar ve geliştirici butonu eklendi. */
+footer{padding-bottom:calc(5rem + env(safe-area-inset-bottom))!important}.social{display:flex;justify-content:center;gap:.75rem;margin-bottom:.75rem}
+.social a{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);font-size:1.25rem;color:var(--brand);transition:transform .2s}.social a:hover{transform:translateY(-4px)}
+.devbtn{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:30;min-height:46px;padding:0 1rem;border:0;border-radius:23px;background:#0b6e69;color:#fff;box-shadow:0 4px 14px #0005}
+/* İlerleme penceresi ve bildirimler temaya uyarlandı. */
+dialog{width:min(92vw,26rem);border:0;border-radius:10px;padding:1.5rem;background:var(--card);color:var(--bs-body-color)}dialog::backdrop{background:#000a}
+.progress{height:1.2rem}.progress-bar{background:var(--brand)}summary{cursor:pointer;font-weight:600;padding:.4rem 0}#sss{scroll-margin-top:5rem}.pre{white-space:pre-line;text-align:left}
+[data-bs-theme=dark] .swal2-popup{background:#172427}[data-bs-theme=dark] .swal2-title,[data-bs-theme=dark] .swal2-html-container{color:#dee2e6}
+/* Hareket azaltma tercihine uyuldu. */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.demo .o{display:none}.demo .n{opacity:1}}
+/* Sosyal medya çubuğu alta sabitlendi. */
+.social:not(.inmodal){position:fixed;left:0;right:0;bottom:0;z-index:25;margin:0;padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+footer{padding-bottom:10rem!important}.devbtn{bottom:calc(4.8rem + env(safe-area-inset-bottom))}
+.upbtn{position:fixed;left:1rem;bottom:calc(8.3rem + env(safe-area-inset-bottom));z-index:24;width:46px;height:46px;border-radius:50%;border:1px solid var(--brand);background:color-mix(in srgb,var(--card) 45%,transparent);backdrop-filter:blur(4px);color:var(--brand)}
+.sign{white-space:pre-line;text-align:right;font-weight:700;margin:1rem 0}.faqbox{text-align:left}.faqbox details[open] p{animation:drop .25s}
+/* Menü öğeleri sırayla canlandırıldı. */
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}}#menu.open>*,#menu>*{animation:drop .3s both}#menu>:nth-child(2){animation-delay:.05s}#menu>:nth-child(3){animation-delay:.1s}#menu>:nth-child(4){animation-delay:.15s}#menu>:nth-child(n+5){animation-delay:.2s}
+/* Alt çubuk şeffaflaştırıldı. */
+.social:not(.inmodal){background:transparent;border:0}
+/* Dil kutusu ve tema anahtarı tasarlandı. */
+#lang{position:relative;z-index:40}#lang summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:22px}#lang summary::-webkit-details-marker{display:none}
+#lang summary .bi-globe2{color:var(--brand)}#lang .bi-chevron-down{font-size:.75rem;transition:transform .2s}#lang[open] .bi-chevron-down{transform:rotate(180deg)}
+#lang>div{position:absolute;right:0;top:calc(100% + 6px);min-width:190px;width:100%;padding:.35rem;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0003;animation:drop .2s}
+@media(max-width:991px){#lang>div{position:static;margin-top:6px}}
+#lang button{display:flex;align-items:center;gap:.7rem;width:100%;min-height:44px;padding:0 .6rem;border:0;border-radius:8px;background:none;color:inherit;text-align:left}#lang button:hover{background:var(--bs-body-bg)}
+#lang button b{width:2.2rem;font-size:.75rem;text-align:center;border:1px solid var(--brand);border-radius:5px;color:var(--brand)}#lang button i{margin-left:auto;visibility:hidden;color:var(--brand)}#lang button[aria-current=true] i{visibility:visible}
+#theme{position:relative;flex:none;align-self:center;width:76px;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 11px;border:1px solid var(--line);border-radius:20px;background:var(--bs-body-bg);color:inherit}
+#theme span{position:absolute;top:3px;left:3px;width:32px;height:32px;border-radius:50%;background:var(--brand);transition:transform .3s}#theme i{position:relative;z-index:1}#theme .bi-sun-fill{color:#fff}
+[data-bs-theme=dark] #theme span{transform:translateX(36px)}[data-bs-theme=dark] #theme .bi-sun-fill{color:inherit}[data-bs-theme=dark] #theme .bi-moon-stars-fill{color:#0e1719}
+/* Sosyal medya ikonları sayfanın en altına, sağa yerleştirildi. */
+body{display:flex;flex-direction:column;min-height:100vh}main{width:100%}footer{width:100%;max-width:1200px;margin:auto auto 0;padding:0 1rem 30px!important}
+.social:not(.inmodal){position:static;justify-content:flex-end;padding:0}
+@media(max-width:700px){footer{padding-bottom:92px!important}}
+/* Geliştirici butonu sol ve alttan 30px olacak şekilde konumlandırıldı. */
+.devbtn{left:30px;bottom:30px}.upbtn{left:30px;bottom:86px}
+.mailbtn{display:inline-grid;place-items:center;width:52px;height:52px;margin-top:1rem;border-radius:50%;border:1px solid #c5221f;color:#ea4335;font-size:1.5rem}
+/* Geliştirici butonu soldan 20px, alttan 30px konumlandırıldı. */
+.devbtn{left:20px;bottom:30px}.upbtn{left:20px;bottom:86px}
+/* İkincil butonlar yeniden tasarlandı. */
+.ghost{display:inline-flex;align-items:center;gap:.5rem;padding:0 1.1rem;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:600}.ghost i{color:var(--brand);transition:transform .25s}.ghost:hover{border-color:var(--brand)}#reset:hover i{transform:rotate(-180deg)}#clear:hover i{transform:translateX(3px)}
+/* Geliştirici mesajı penceresinin köşeleri yuvarlatıldı. */
+.swal2-popup.devpop{border-radius:40px;padding-left:1rem;padding-right:1rem}
+/* Başlık alanının üstünde ve altında 50px boşluk bırakıldı. */
+main{padding-top:0!important}.hero{margin:50px 0;align-items:start}.hero h1{margin-top:0;line-height:1.1}.hero p:last-child{margin-bottom:0}
+/* Sürükleme perdesi tasarlandı. */
+.veil{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:1rem;text-align:center;background:#000b;color:#fff;font-size:clamp(1.6rem,5vw,2.6rem);font-weight:800;outline:3px dashed #fff;outline-offset:-24px;pointer-events:none}.veil[hidden]{display:none}
+/* Kayıt türü ve hedef klasör yan yana yerleştirildi. */
+.savebar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}#destName{overflow-wrap:anywhere}
+/* Klasör seç alanı kutunun en sağına alındı. */
+.savebar{justify-content:space-between}#destBox{margin-left:auto;text-align:right}fieldset,.savebar{width:100%}
+/* Giriş kutuları pasif görünmesin diye beyaz zemine alındı. */
+.form-control,.form-select{background-color:var(--card)}

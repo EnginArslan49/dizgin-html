@@ -1,0 +1,341 @@
+
+<!doctype html>
+<html lang="tr" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' https://cdn.jsdelivr.net;style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;font-src https://cdn.jsdelivr.net;img-src 'self' data:;connect-src 'self' https://cdn.jsdelivr.net">
+
+    <title>Dizgin | Ücretsiz Toplu Dosya Adlandırma</title>
+
+    <meta name="description" content="Dosyalarınızın adlarını toplu olarak değiştirin. Ücretsiz, üyeliksiz; dosyalarınız cihazınızdan çıkmaz.">
+    <meta name="author" content="Engin ARSLAN">
+    <meta name="robots" content="index,follow">
+
+    <link rel="canonical" href="https://alanadi.example/">
+
+    <link rel="icon" href="assets/image/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/image/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="assets/image/apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Dizgin">
+    <meta property="og:title" content="Dizgin | Ücretsiz Toplu Dosya Adlandırma">
+    <meta property="og:description" content="Dosyalarınızın adlarını toplu olarak değiştirin. Ücretsiz, üyeliksiz; dosyalarınız cihazınızdan çıkmaz.">
+    <meta property="og:url" content="https://alanadi.example/">
+    <meta property="og:image" content="https://alanadi.example/assets/image/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dizgin | Ücretsiz Toplu Dosya Adlandırma">
+    <meta name="twitter:description" content="Dosyalarınızın adlarını toplu olarak değiştirin. Ücretsiz, üyeliksiz; dosyalarınız cihazınızdan çıkmaz.">
+    <meta name="twitter:image" content="https://alanadi.example/assets/image/og.png">
+
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Dizgin", "url": "https://alanadi.example/", "description": "Dosyalarınızın adlarını toplu olarak değiştirin. Ücretsiz, üyeliksiz; dosyalarınız cihazınızdan çıkmaz.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": ["tr", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "author": {"@type": "Person", "name": "Engin ARSLAN", "sameAs": ["https://github.com/EnginArslan49", "https://www.linkedin.com/in/engin-arslan-49e04/", "https://www.youtube.com/@ramkafe", "https://www.instagram.com/49engn04"]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Dizgin nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Dizgin, birçok dosyanın adını tek seferde değiştiren ücretsiz bir web uygulamasıdır."}}, {"@type": "Question", "name": "Dosyalarım internete yükleniyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Dosyalarınız cihazınızda işlenir, hiçbir sunucuya gönderilmez."}}, {"@type": "Question", "name": "Eski adları silip yeni ad verebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. “Yeni ad ver” bölümüne adı yazın; dosyalar 001, 002 diye numaralanır."}}, {"@type": "Question", "name": "Telefonda kullanabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Telefonda yeni adlı kopyaları ZIP dosyası olarak indirebilirsiniz."}}]}]}
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="assets/style.css?v=1.0.8">
+</head>
+
+<body>
+
+    <!-- Üst menü oluşturuldu; mobilde açılır hale getirildi. -->
+    <nav class="top">
+        <div class="wrap">
+            <a class="brand" href="#">
+                <img src="assets/image/favicon.svg" alt="" width="30" height="30"> Dizgin
+            </a>
+
+            <button id="burger" class="btn d-lg-none ms-auto" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü">
+                <i class="bi bi-list fs-3"></i>
+            </button>
+
+            <div id="menu">
+                <a class="btn" href="#" data-i18n="home">Ana sayfa</a>
+                <button class="btn" id="guide" data-i18n="guide">Kullanım rehberi</button>
+                <a class="btn" href="#" id="faqBtn" data-i18n="faqNav">SSS</a>
+                <button class="btn" id="kvkk" data-i18n="kvkk">KVKK ve Gizlilik</button>
+
+                <!-- Dil kutusu yenilendi. -->
+                <details id="lang">
+                    <summary>
+                        <i class="bi bi-globe2"></i>
+                        <b id="code">TR</b>
+                        <i class="bi bi-chevron-down"></i>
+                    </summary>
+
+                    <div>
+                        <button type="button" data-l="tr">
+                            <b>TR</b>
+                            <span>Türkçe</span>
+                            <i class="bi bi-check2"></i>
+                        </button>
+
+                        <button type="button" data-l="en">
+                            <b>EN</b>
+                            <span>English</span>
+                            <i class="bi bi-check2"></i>
+                        </button>
+
+                        <button type="button" data-l="fr">
+                            <b>FR</b>
+                            <span>Français</span>
+                            <i class="bi bi-check2"></i>
+                        </button>
+
+                        <button type="button" data-l="es">
+                            <b>ES</b>
+                            <span>Español</span>
+                            <i class="bi bi-check2"></i>
+                        </button>
+                    </div>
+                </details>
+
+                <!-- Tema anahtarı eklendi. -->
+                <button id="theme" type="button">
+                    <i class="bi bi-sun-fill"></i>
+                    <i class="bi bi-moon-stars-fill"></i>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+
+        <!-- Tanıtım alanına dosya adlarının değişimini gösteren SVG eklendi. -->
+        <header class="hero">
+            <div>
+                <h1 data-i18n="h1">Toplu dosya ve klasör içeriği adlandırma</h1>
+                <p class="lead" data-i18n="intro">Dosyaların cihazından çıkmaz. Değişikliği önce görür, sonra onaylarsın.</p>
+            </div>
+
+            <svg class="demo" viewBox="0 0 340 162" aria-hidden="true">
+                <g transform="translate(0 0)">
+                    <rect width="340" height="46" rx="8" class="f"/>
+                    <path d="M16 11h14l7 7v17H16z" class="ic"/>
+                    <text x="52" y="29" class="o o0">IMG_4821.jpg</text>
+                    <text x="52" y="29" class="n n0" data-i18n="d1">1Engin-ARSLAN0.pdf</text>
+                </g>
+
+                <g transform="translate(0 58)">
+                    <rect width="340" height="46" rx="8" class="f"/>
+                    <path d="M16 11h14l7 7v17H16z" class="ic"/>
+                    <text x="52" y="29" class="o o1">IMG_4822.jpg</text>
+                    <text x="52" y="29" class="n n1" data-i18n="d2">2Engin-ARSLAN1.pdf</text>
+                </g>
+
+                <g transform="translate(0 116)">
+                    <rect width="340" height="46" rx="8" class="f"/>
+                    <path d="M16 11h14l7 7v17H16z" class="ic"/>
+                    <text x="52" y="29" class="o o2">IMG_4823.jpg</text>
+                    <text x="52" y="29" class="n n2" data-i18n="d3">3Engin-ARSLAN2.pdf</text>
+                </g>
+            </svg>
+        </header>
+
+        <section class="step" id="step1">
+            <h2>
+                <span>1</span>
+                <b data-i18n="step1">Dosyalarını seç</b>
+            </h2>
+
+            <div class="picks">
+                <button class="pick" id="pickDir" type="button">
+                    <i class="bi bi-folder-check"></i>
+                    <b data-i18n="pickDir">Klasör aç</b>
+                    <small data-i18n="dDir">Klasördeki tüm dosyalar</small>
+                </button>
+
+                <label class="pick" tabindex="0">
+                    <i class="bi bi-files"></i>
+                    <b data-i18n="pickFiles">Dosya seç</b>
+                    <small data-i18n="dFiles">Bir veya birçok dosya</small>
+                    <input id="files" type="file" multiple hidden>
+                </label>
+            </div>
+
+            <p class="small text-center mt-3 mb-0" data-i18n="dropHint">İpucu: Klasörü buraya sürükleyip bırakırsanız tarayıcının görüntüleme izni sorusu çıkmadan açılabilir.</p>
+
+            <div id="mode" class="mt-3" role="status"></div>
+        </section>
+
+        <!-- 2. adım sola, 3. adım sağa yerleştirildi. -->
+        <div class="work">
+
+            <section class="step need d-none">
+                <h2>
+                    <span>2</span>
+                    <b data-i18n="step2">Ne yapmak istiyorsun?</b>
+                </h2>
+
+                <div id="tabs" class="d-flex flex-wrap gap-2 mb-3"></div>
+                <div id="rules"></div>
+                <div id="example" class="strip" aria-live="polite"></div>
+
+                <button type="button" class="btn ghost mt-3" id="reset">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    <span data-i18n="reset">Seçimleri sıfırla</span>
+                </button>
+            </section>
+
+            <section class="step need d-none">
+                <h2>
+                    <span>3</span>
+                    <b data-i18n="step3">Kontrol et ve bitir</b>
+                </h2>
+
+                <div id="summary" class="mb-2" aria-live="polite"></div>
+
+                <!-- Kayıt türü seçimi eklendi. -->
+                <fieldset class="mb-3">
+                    <legend class="fs-6 fw-bold" data-i18n="saveIn">Nereye kaydedilsin?</legend>
+
+                    <div class="savebar">
+                        <div>
+                            <label class="d-block py-1">
+                                <input type="radio" name="save" value="copy" class="form-check-input me-2" checked>
+                                <span data-i18n="optCopy">Yeni klasöre kopyala (önerilen)</span>
+                            </label>
+
+                            <label class="d-block py-1">
+                                <input type="radio" name="save" value="orig" class="form-check-input me-2">
+                                <span data-i18n="optOrig">Orijinal dosyaları değiştir</span>
+                            </label>
+                        </div>
+
+                        <div id="destBox">
+                            <button type="button" class="btn ghost" id="destBtn">
+                                <i class="bi bi-folder2-open"></i>
+                                <span data-i18n="destPick">Klasör seç</span>
+                            </button>
+
+                            <div id="destName" class="small mt-1" aria-live="polite"></div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div id="alert" class="alert alert-danger d-none" role="alert"></div>
+
+                <div class="list">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input type="checkbox" class="form-check-input" id="all" checked aria-label="all">
+                                </th>
+                                <th data-i18n="old">Eski ad</th>
+                                <th data-i18n="new">Yeni ad</th>
+                                <th data-i18n="status">Durum</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <button class="btn btn-primary btn-lg" id="apply" data-i18n="apply">Adları değiştir</button>
+                    <button class="btn btn-primary btn-lg" id="zip" data-i18n="zip">ZIP olarak indir</button>
+                    <button class="btn btn-outline-secondary" id="undo" data-i18n="undo">Geri al</button>
+
+                    <button type="button" class="btn ghost ms-auto" id="clear">
+                        <i class="bi bi-folder-symlink"></i>
+                        <span data-i18n="clear">Başka dosya seç</span>
+                    </button>
+                </div>
+
+                <pre id="report" class="border rounded p-2 mt-2 d-none"></pre>
+            </section>
+
+        </div>
+
+        <section class="step d-none" id="sss">
+            <h2 data-i18n="faq">Sık sorulan sorular</h2>
+
+            <details class="mb-2" name="sss">
+                <summary data-i18n="q1">Dizgin nedir?</summary>
+                <p class="mt-2" data-i18n="a1">Dizgin, birçok dosyanın adını tek seferde değiştiren ücretsiz bir web uygulamasıdır.</p>
+            </details>
+
+            <details class="mb-2" name="sss">
+                <summary data-i18n="q2">Dosyalarım internete yükleniyor mu?</summary>
+                <p class="mt-2" data-i18n="a2">Hayır. Dosyalarınız cihazınızda işlenir, hiçbir sunucuya gönderilmez.</p>
+            </details>
+
+            <details class="mb-2" name="sss">
+                <summary data-i18n="q3">Eski adları silip yeni ad verebilir miyim?</summary>
+                <p class="mt-2" data-i18n="a3">Evet. “Yeni ad ver” bölümüne adı yazın; dosyalar 001, 002 diye numaralanır.</p>
+            </details>
+
+            <details class="mb-2" name="sss">
+                <summary data-i18n="q4">Telefonda kullanabilir miyim?</summary>
+                <p class="mt-2" data-i18n="a4">Evet. Telefonda yeni adlı kopyaları ZIP dosyası olarak indirebilirsiniz.</p>
+            </details>
+        </section>
+
+    </main>
+
+    <!-- Sosyal medya hesapları ikon olarak verildi. -->
+    <footer class="text-center pb-4">
+        <div class="social">
+            <a href="https://github.com/EnginArslan49?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <i class="bi bi-github"></i>
+            </a>
+
+            <a href="mailto:arslanengin3175@mail.com" target="_blank" rel="noopener noreferrer" aria-label="E-posta" title="E-posta">
+                <i class="bi bi-envelope"></i>
+            </a>
+
+            <a href="https://www.instagram.com/49engn04" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@ramkafe" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                <i class="bi bi-youtube"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/engin-arslan-49e04/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Geliştirici mesajı butonu sol alta sabitlendi. -->
+    <button id="up" class="upbtn" type="button" hidden aria-label="Yukarı">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <button id="dev" class="devbtn d-none" type="button">
+        <i class="bi bi-chat-heart"></i>
+        <span data-i18n="dev">Geliştirici Mesajı</span>
+    </button>
+
+    <dialog id="busy">
+        <p id="progress" role="status"></p>
+
+        <div id="meter" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+            <div id="bar" class="progress-bar"></div>
+        </div>
+
+        <p id="pct" class="fs-2 fw-bold text-center"></p>
+
+        <button class="btn btn-danger w-100" id="stop" data-i18n="stop">Durdur</button>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.8/dist/sweetalert2.all.min.js" integrity="sha384-odhHAoX521Z5MY3e/47Qjk9w2jsZDZ5ZxvD3Yj/z+HAlXwAxMCal1I1IaL21uilY" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
+
+    <script type="module" src="assets/js/app.js?v=1.0.8"></script>
+
+</body>
+</html>
