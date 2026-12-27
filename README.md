@@ -11,6 +11,14 @@
 - İlerleme çubuğu, durdurma ve geri alma
 - Türkçe, İngilizce, Fransızca, İspanyolca; aydınlık ve koyu tema
 
+## Arayüz
+<a href="https://github.com/EnginArslan49/dizgin-html/blob/master/arayuzler/001-T%C3%BCrk%C3%A7e%20ve%20Light%20Kombinasyon.png">
+  <img src="https://github.com/EnginArslan49/dizgin-html/blob/master/arayuzler/001-T%C3%BCrk%C3%A7e%20ve%20Light%20Kombinasyon.png?raw=true" alt="Dizgin HTML ekranı" width="90%">
+</a>
+
+## Python Sürümü
+[Python sürümünü inceleyin](https://github.com/EnginArslan49/dizgin-python)
+
 ## Tarayıcı desteği
 | Özellik | Chrome / Edge (masaüstü) | Firefox / Safari / mobil |
 |---|---|---|
